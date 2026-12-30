@@ -8,7 +8,7 @@ name: build-nabu
 # swapping only the device tree (nabu.dtb) and the Apple Device Tree profile
 # (1600x2560 panel).
 #
-# Job 1 (macos-14): builds the SM8150 XNU 8796 kernel via dipa-studio/ios-sweet
+# Job 1 (macos-15-intel): builds the SM8150 XNU 8796 kernel via dipa-studio/ios-sweet
 #                   + blacktop/darwin-xnu-build with MACHINE_CONFIG=SWEET.
 #                   Fully public; no private defconfig.
 # Job 2 (ubuntu):   builds the Aloha UEFI volume for TARGET_DEVICE=xiaomi-nabu,
@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   kernel:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     timeout-minutes: 240
     env:
       MACOS_VERSION: "13.5"
