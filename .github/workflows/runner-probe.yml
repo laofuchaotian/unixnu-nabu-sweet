@@ -1,0 +1,23 @@
+name: runner-probe
+on: [push, workflow_dispatch]
+jobs:
+  probe-macos-13:
+    runs-on: macos-13
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m
+  probe-macos-15:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m
+  probe-macos-latest:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m
+  probe-macos-26:
+    runs-on: macos-26
+    timeout-minutes: 5
+    steps:
+      - run: sw_vers; uname -m
