@@ -1,0 +1,54 @@
+name: hakios-272
+
+on:
+  push:
+    paths:
+      - '.github/workflows/hakios-272.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /usr/share/swift /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/local/share/powershell /usr/share/az* || true
+          sudo apt-get clean || true
+          df -h /
+
+      - name: Build HakiOS 27.2 package
+        run: |
+          cd "$HOME"
+          curl -fsSL https://raw.githubusercontent.com/hxfuxyy/iPadOS-nabu/27.2/get-hakios.sh -o get-hakios.sh
+          set +e
+          bash get-hakios.sh --dir "$HOME/hakios" --package --yes > "$HOME/build.log" 2>&1
+          rc=$?
+          set -e
+          echo "BUILD_RC=$rc"
+          tail -80 "$HOME/build.log" || true
+          ls -lh "$HOME/hakios/out/" || true
+          exit $rc
+
+      - name: Upload package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hakios-272-package
+          path: |
+            /home/runner/hakios/out/hakios.zip
+            /home/runner/hakios/out/hakios.img
+            /home/runner/hakios/out/hakios.xnup
+          compression-level: 0
+          retention-days: 3
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hakios-272-log
+          path: |
+            /home/runner/build.log
+            /home/runner/hakios/.hakios/logs
+          if-no-files-found: ignore
+          retention-days: 3
