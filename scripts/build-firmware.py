@@ -91,6 +91,7 @@ ctx = types.SimpleNamespace(
     logs=LOGS,
     jobs=8,
     args=types.SimpleNamespace(skip_preflight=False),
+    option=lambda *a, **k: None,
     uefi=UEFI,
 )
 # DEBUG builds enable EDK II ASSERTs; a driver that trips one dead-loops

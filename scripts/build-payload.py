@@ -25,6 +25,7 @@ LOGS.mkdir(parents=True, exist_ok=True)
 board = tomllib.loads((ROOT / "board.toml").read_text())
 ctx = types.SimpleNamespace(
     board=board,
+    schema_version=1,
     tree=TREE,
     work=WORK,
     logs=LOGS,
