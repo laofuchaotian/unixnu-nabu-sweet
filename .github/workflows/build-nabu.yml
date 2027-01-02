@@ -276,7 +276,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: UniXNU/UniXNU
-          ref: 87ed267981e768302a40eae2cdce466d82af3380
+          ref: b6ae99c17194e6a18fd819d3148e69fe405e91fc
           path: unixnu
           submodules: recursive
 
@@ -315,7 +315,7 @@ jobs:
         run: |
           git -C unixnu apply ../patches/unixnu-guacamole.patch
           git -C uefi apply ../patches/aloha-guacamole.patch
-          # darwinboot-guacamole.patch is already present upstream in this UniXNU ref
+          git -C unixnu/drivers/DarwinBoot apply ../../../patches/darwinboot-guacamole.patch
 
       - name: Install the nabu device tree
         run: |
